@@ -170,4 +170,4 @@ This project demonstrates:
 - Responsive design principles
 - User experience (UX) design
 
-Perfect for showing BBD your ability to build practical, impactful solutions for public sector challenges!
+Perfect for showing your ability to build practical, impactful solutions for public sector challenges!
