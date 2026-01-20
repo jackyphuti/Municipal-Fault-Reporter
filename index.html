@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Municipal Fault Reporter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏛️ Municipal Fault Reporter</h1>
+            <p>Report civic issues in your community</p>
+        </header>
+
+        <main>
+            <form id="faultForm">
+                <div class="form-group">
+                    <label for="issueType">Issue Type *</label>
+                    <select id="issueType" name="issueType" required>
+                        <option value="">Select an issue type</option>
+                        <option value="pothole">🕳️ Pothole</option>
+                        <option value="water">💧 Water Leak</option>
+                        <option value="electricity">⚡ Electrical Issue</option>
+                        <option value="streetlight">💡 Street Light Out</option>
+                        <option value="garbage">🗑️ Garbage Collection</option>
+                        <option value="other">📋 Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" name="description" rows="4" 
+                              placeholder="Describe the issue in detail..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" 
+                           placeholder="e.g., Corner of Main St and 5th Ave" readonly>
+                    <div class="location-info" id="locationInfo">
+                        <span id="coordinates">📍 No location captured</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reporterName">Your Name (Optional)</label>
+                    <input type="text" id="reporterName" name="reporterName" 
+                           placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="reporterContact">Contact (Optional)</label>
+                    <input type="text" id="reporterContact" name="reporterContact" 
+                           placeholder="Email or Phone">
+                </div>
+
+                <div class="button-group">
+                    <button type="button" id="getLocationBtn" class="btn btn-secondary">
+                        📍 Get My Location
+                    </button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary">
+                        🚀 Submit Report
+                    </button>
+                </div>
+            </form>
+
+            <div id="statusMessage" class="status-message"></div>
+        </main>
+
+        <footer>
+            <p>Help make your community better, one report at a time.</p>
+        </footer>
+    </div>
+
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- App JS -->
+    <script src="app.js"></script>
+</body>
+</html>
